@@ -23,12 +23,14 @@ import (
 *
 **/
 
-var target string
-var apidocs string
-var baseURL string
-var appName string
-var client zap.Interface
-var cfg *zap.Config
+var (
+	target  string
+	apidocs string
+	baseURL string
+	appName string
+	client  zap.Interface
+	cfg     *zap.Config
+)
 
 func init() {
 	// flag.StringVar(&target, "target", "http://localhost:16000/apidocs", "target address")
@@ -85,7 +87,6 @@ func GetEndpointsFromAlerts(data map[string]interface{}, endpoints map[string]AP
 }
 
 func ActiveZapScan() (map[string]interface{}, error) {
-
 	spider := client.Spider()
 	resp, err := spider.Scan(target, "", "", "", "")
 
@@ -110,7 +111,6 @@ func ActiveZapScan() (map[string]interface{}, error) {
 	scanner := client.Ascan()
 
 	resp, err = scanner.Scan(target, "", "", "", "", "", "")
-
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -149,7 +149,6 @@ func LoadSiteMap() {
 }
 
 func ActiveZapScanSingle(url string, nm string) (map[string]interface{}, error) {
-
 	log.Println("Scanning -> ", url)
 
 	spider := client.Spider()
@@ -178,7 +177,6 @@ func ActiveZapScanSingle(url string, nm string) (map[string]interface{}, error) 
 	scanner := client.Ascan()
 
 	resp, err = scanner.Scan(url, "", "", "", "", "", "")
-
 	if err != nil {
 		log.Fatal(err)
 	}
