@@ -30,7 +30,6 @@ func GetNewEndpointsForApplication(conn *pgx.Conn, app_name string) (map[string]
 	// get application id
 	var app_id int
 	err := conn.QueryRow(context.Background(), "select id from application where name=$1", app_name).Scan(&app_id)
-
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -53,7 +52,6 @@ func GetNewEndpointsForApplication(conn *pgx.Conn, app_name string) (map[string]
 	for _, inv_id := range inv_ids {
 		log.Println("Querying inventory -> ", inv_id)
 		rows, err := conn.Query(context.Background(), "select id, name, description, path, created_time, req_type, inventory, responses, operationid, produces, is_new, reqb from api where is_new=$1 and inventory=$2", true, inv_id)
-
 		if err != nil {
 			log.Fatal("ERR", err)
 			return nil, err
@@ -80,13 +78,12 @@ func GetNewEndpointsForApplication(conn *pgx.Conn, app_name string) (map[string]
 func GetNewEndpoints(conn *pgx.Conn) (map[string]API, error) {
 	// get all new endpoints
 	rows, err := conn.Query(context.Background(), "select id, name, description, path, created_time, req_type, inventory, responses, operationid, produces, is_new, reqb from api where is_new=$1", true)
-
 	if err != nil {
 		log.Fatal("ERR", err)
 		return nil, err
 	}
 
-	var apiMap = make(map[string]API)
+	apiMap := make(map[string]API)
 
 	for rows.Next() {
 		api := new(API)
@@ -105,10 +102,9 @@ func GetNewEndpoints(conn *pgx.Conn) (map[string]API, error) {
 }
 
 func PopulateTestResultsSingleScan(alerts_map map[string]interface{}, endpoints map[string]API, conn *pgx.Conn) error {
-
 	checklist := make(map[string]bool)
 
-	for key, _ := range endpoints {
+	for key := range endpoints {
 		checklist[key] = false
 	}
 
@@ -157,7 +153,6 @@ func PopulateTestResultsSingleScan(alerts_map map[string]interface{}, endpoints 
 
 		instances := alert_dt["instances"].([]interface{})
 		alert_json, err := json.Marshal(alert_obj)
-
 		if err != nil {
 			log.Fatal("Unable to convert to json: ", err)
 		}
@@ -239,7 +234,6 @@ func PopulateTestResultsSingleScan(alerts_map map[string]interface{}, endpoints 
 
 	log.Println("FIN POPS")
 	return nil
-
 }
 
 func UpdateEndpointAsOld(conn *pgx.Conn, id int) (bool, error) {

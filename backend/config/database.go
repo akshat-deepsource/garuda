@@ -6,9 +6,11 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-var Conn *pgx.Conn
-var DATABASE_URI string = "postgres://postgres:postgres@localhost:5432/api_inventory"
-var err error
+var (
+	Conn         *pgx.Conn
+	DATABASE_URI string = "postgres://postgres:postgres@localhost:5432/api_inventory"
+	err          error
+)
 
 func Connect() error {
 	Conn, err = pgx.Connect(context.Background(), DATABASE_URI)

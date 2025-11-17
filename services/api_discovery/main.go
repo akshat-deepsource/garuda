@@ -15,13 +15,17 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-var target string
-var host string
+var (
+	target string
+	host   string
+)
 
 type Registry map[int]interface{}
 
-var endpointRegistry = make(Registry)
-var modelsRegistry = make(Registry)
+var (
+	endpointRegistry = make(Registry)
+	modelsRegistry   = make(Registry)
+)
 
 func PopulateModels(data map[string]interface{}, conn *pgx.Conn, appID int) error {
 	models, isOk := modelsRegistry[appID].(map[string]bool)
