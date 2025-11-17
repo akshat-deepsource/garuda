@@ -11,7 +11,6 @@ import (
 func GetAllApis(c *fiber.Ctx) error {
 	var api []entities.API
 	api, err := entities.GetAllAPIs()
-
 	if err != nil {
 		return c.SendStatus(404)
 	}
